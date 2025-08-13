@@ -1,66 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# material-manajement-2024-Rekayasa-Industri
+Aplikasi ini dirancang untuk perusahaan rekayasa industri agar proses penyusunan kebutuhan proyek jadi cepat, akurat, dan terdokumentasi rapi.
+# 📦 Industrial Project Management App – 2024
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi ini dirancang khusus untuk **perusahaan rekayasa industri** pada tahun 2024, membantu pengelolaan proyek, pemilihan barang, perhitungan harga, serta pencetakan laporan dalam format PDF.  
+Dibangun menggunakan **PHP 8.3.9**, **Laravel 11**, dan **MySQL 8**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🔑 Multi User & Admin Management
+- Role: **Admin**, **Project Manager**, **Staff**.
+- Admin dapat mengatur user, hak akses, dan master data barang.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 📦 Master Barang & Harga
+- Simpan daftar barang lengkap: kategori (*Bulk Material*, *Tools*, dll), SKU, UoM, harga satuan, dan supplier.
+- Data harga otomatis digunakan saat pembuatan proyek.
 
-## Learning Laravel
+### 📄 Copy Project
+- Duplikasi proyek beserta seluruh barang yang dipilih.
+- Hemat waktu untuk proyek dengan kebutuhan serupa.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 🛠️ Perakitan Kebutuhan Proyek
+- Pilih barang → tentukan **Qty** → sistem menghitung total harga otomatis.
+- Rangkuman lengkap: daftar barang, kategori, harga satuan, subtotal, **budgetary estimate**.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 🖨️ Export PDF
+- **Single PDF**: cetak satu proyek lengkap.
+- **Multi PDF**: cetak beberapa proyek sekaligus dalam satu proses.
+- Template profesional: logo perusahaan, nomor dokumen, tanda tangan, dan footer.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 📜 Audit & Riwayat
+- Simpan perubahan data penting (harga, qty, item).
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🖥️ Spesifikasi Teknis
+- **PHP**: 8.3.9  
+- **Laravel**: 11  
+- **MySQL**: 8.x  
+- **Composer**: 2.x  
+- **Node.js** (opsional untuk build frontend): 18+
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 🚀 Instalasi & Setup
 
-## Contributing
+2️⃣ Copy & Konfigurasi .env
+# Linux / Mac
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+# Windows PowerShell
+copy .env.example .env
+```
 
-## Code of Conduct
+# Ubah konfigurasi database di .env:
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=industrial_db
+DB_USERNAME=your_mysql_user
+DB_PASSWORD=your_mysql_password
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3️⃣ Generate Key
+```bash
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+4️⃣ Migrasi Database
+```bash
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5️⃣ Seeder (Admin Awal)
+```bash
+php artisan db:seed --class=AdminSeeder
+```
 
-## License
+6️⃣ Storage Link
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+7️⃣Jalankan Server
+```bash
+php artisan key:generate
+```
+
+## 📋 Alur Penggunaan
+1. **Login** sebagai admin → atur user & master barang.  
+2. **Buat Project** → pilih barang, masukkan Qty → total otomatis terhitung.  
+3. **Copy Project** jika perlu membuat proyek serupa.  
+4. **Cetak PDF**:
+   - **Single PDF**: untuk satu proyek.
+   - **Multi PDF**: untuk banyak proyek sekaligus.
+
+---
+
+## 📊 Diagram Alur Sistem
+```mermaid
+flowchart TD
+    A[Login] --> B[Dashboard]
+    B --> C[Buat Project]
+    C --> D[Pilih Barang & Qty]
+    D --> E[Hitung Harga & Budget]
+    B --> F[Copy Project]
+    E --> G[Export PDF Single]
+    E --> H[Export PDF Multi]
+    F --> E
+    G --> I[Download PDF]
+    H --> I
+```
